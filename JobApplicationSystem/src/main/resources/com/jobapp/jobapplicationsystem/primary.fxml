@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<VBox fx:id="rootLayout"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.jobapp.jobapplicationsystem.PrimaryController"
+      style="-fx-background-color: #f0f4f8;"
+      spacing="0">
+
+    <!-- MENU BAR -->
+    <MenuBar>
+        <Menu text="File">
+            <MenuItem text="Exit" onAction="#handleExit"/>
+        </Menu>
+
+        <Menu text="Appearance">
+            <Menu text="Font Family">
+                <MenuItem text="Arial"           onAction="#handleFontArial"/>
+                <MenuItem text="Times New Roman" onAction="#handleFontTimesNewRoman"/>
+                <MenuItem text="Courier New"     onAction="#handleFontCourierNew"/>
+            </Menu>
+            <Menu text="Font Size">
+                <MenuItem text="12" onAction="#handleFontSize12"/>
+                <MenuItem text="16" onAction="#handleFontSize16"/>
+                <MenuItem text="20" onAction="#handleFontSize20"/>
+            </Menu>
+            <Menu text="Font Style">
+                <MenuItem text="Normal" onAction="#handleFontStyleNormal"/>
+                <MenuItem text="Bold"   onAction="#handleFontStyleBold"/>
+                <MenuItem text="Italic" onAction="#handleFontStyleItalic"/>
+            </Menu>
+        </Menu>
+
+        <Menu text="Help">
+            <MenuItem text="About" onAction="#handleAbout"/>
+        </Menu>
+    </MenuBar>
+
+    <!-- TITLE -->
+    <HBox alignment="CENTER"
+          style="-fx-background-color: #2c3e50; -fx-padding: 14 0 14 0;">
+        <Label text="Job Application System"
+               style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+    </HBox>
+
+    <!-- SCROLL -->
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
+                style="-fx-background-color: transparent; -fx-background: transparent;">
+        <VBox spacing="16" style="-fx-padding: 20 30 20 30;">
+
+            <!-- ROW 1: Personal Info + Image -->
+            <HBox spacing="20">
+
+                <!-- Personal Info -->
+                <VBox spacing="12" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: white; -fx-padding: 18;
+                             -fx-background-radius: 10;
+                             -fx-effect: dropshadow(gaussian,#cccccc,6,0,0,2);">
+                    
+
+                    <Label text="Personal Information"
+                           style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                    <Separator/>
+
+                    <GridPane hgap="12" vgap="10">
+                        <Label text="Full Name:"
+                               style="-fx-font-weight: bold;"
+                               GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtFullName" promptText="Enter full name"
+                                   GridPane.rowIndex="0" GridPane.columnIndex="1"
+                                   prefWidth="260"/>
+
+                        <Label text="Address:"
+                               style="-fx-font-weight: bold;"
+                               GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtAddress" promptText="Enter address"
+                                   GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <Label text="Phone:"
+                               style="-fx-font-weight: bold;"
+                               GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtPhone" promptText="+970-59-123-4567"
+                                   GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                     <Label text="Marital Status:"
+       style="-fx-font-weight: bold;"
+       GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+<HBox spacing="15" GridPane.rowIndex="3" GridPane.columnIndex="1"
+      alignment="CENTER_LEFT">
+    <RadioButton fx:id="rbSingle"
+             text="Single"
+             style="-fx-text-fill: black;"/>
+<RadioButton fx:id="rbMarried"
+             text="Married"
+             style="-fx-text-fill: black;"/>
+<RadioButton fx:id="rbDivorced"
+             text="Divorced"
+             style="-fx-text-fill: black;"/>
+</HBox>
+
+                        <Label text="Birthdate:"
+                               style="-fx-font-weight: bold;"
+                               GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                        <DatePicker fx:id="dateBirthdate" promptText="Select birthdate"
+                                    GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                    </GridPane>
+
+                   
+                </VBox>
+
+                <!-- Image -->
+                <VBox spacing="12" alignment="CENTER" minWidth="200"
+                      style="-fx-background-color: white; -fx-padding: 18;
+                             -fx-background-radius: 10;
+                             -fx-effect: dropshadow(gaussian,#cccccc,6,0,0,2);">
+                    <Label text="Profile Image"
+                           style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                    <Separator/>
+                    <ImageView fx:id="imgApplicant"
+                               fitWidth="150" fitHeight="150"
+                               preserveRatio="true"
+                               style="-fx-border-color: #cccccc; -fx-border-width: 1;"/>
+                    <Button text="Upload Image" onAction="#handleUploadImage"
+                            style="-fx-background-color: #3498db; -fx-text-fill: white;
+                                   -fx-background-radius: 6; -fx-padding: 6 16 6 16;"/>
+                </VBox>
+            </HBox>
+
+            <!-- ROW 2: Skills -->
+            <VBox spacing="10"
+                  style="-fx-background-color: white; -fx-padding: 18;
+                         -fx-background-radius: 10;
+                         -fx-effect: dropshadow(gaussian,#cccccc,6,0,0,2);">
+                <Label text="Skills"
+                       style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                <Separator/>
+                <HBox spacing="16" alignment="CENTER">
+                    <VBox spacing="6" alignment="CENTER">
+                        <Label text="Available Skills" style="-fx-font-weight: bold;"/>
+                        <ListView fx:id="listAvailable" prefWidth="220" prefHeight="150"/>
+                    </VBox>
+
+                    <VBox spacing="10" alignment="CENTER">
+                        <Button text="  →  " onAction="#handleMoveToSelected"
+                                style="-fx-background-color: #27ae60; -fx-text-fill: white;
+                                       -fx-font-size: 15px; -fx-background-radius: 6;"/>
+                        <Button text="  ←  " onAction="#handleMoveToAvailable"
+                                style="-fx-background-color: #e74c3c; -fx-text-fill: white;
+                                       -fx-font-size: 15px; -fx-background-radius: 6;"/>
+                    </VBox>
+
+                    <VBox spacing="6" alignment="CENTER">
+                        <Label text="Selected Skills" style="-fx-font-weight: bold;"/>
+                        <ListView fx:id="listSelected" prefWidth="220" prefHeight="150"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- ROW 3: Cover Letter -->
+            <VBox spacing="10"
+                  style="-fx-background-color: white; -fx-padding: 18;
+                         -fx-background-radius: 10;
+                         -fx-effect: dropshadow(gaussian,#cccccc,6,0,0,2);">
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <Label text="Cover Letter"
+                           style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                    <Button text="Upload from File" onAction="#handleUploadCoverLetter"
+                            style="-fx-background-color: #9b59b6; -fx-text-fill: white;
+                                   -fx-background-radius: 6; -fx-padding: 4 14 4 14;"/>
+                </HBox>
+                <Separator/>
+                <TextArea fx:id="txtCoverLetter"
+                          promptText="Write or upload your cover letter..."
+                          prefRowCount="6" wrapText="true"/>
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <Label text="Font Size:" style="-fx-font-weight: bold;"/>
+                    <Slider fx:id="sliderFont"
+                            min="10" max="30" value="14"
+                            showTickLabels="true" showTickMarks="true"
+                            majorTickUnit="5" prefWidth="250"/>
+                </HBox>
+            </VBox>
+
+            <!-- ROW 4: Background Color -->
+            <VBox spacing="10"
+                  style="-fx-background-color: white; -fx-padding: 18;
+                         -fx-background-radius: 10;
+                         -fx-effect: dropshadow(gaussian,#cccccc,6,0,0,2);">
+                <Label text="Background Color"
+                       style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                <Separator/>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Choose Color:"/>
+                    <ColorPicker fx:id="colorPicker" onAction="#handleColorChange"/>
+                </HBox>
+            </VBox>
+
+            <!-- ROW 5: Save Button -->
+            <HBox alignment="CENTER" style="-fx-padding: 10 0 10 0;">
+                <Button text="Submit Application" onAction="#handleSave"
+                        style="-fx-background-color: #2c3e50; -fx-text-fill: white;
+                               -fx-font-size: 14px; -fx-font-weight: bold;
+                               -fx-background-radius: 8; -fx-padding: 10 40 10 40;"/>
+            </HBox>
+
+        </VBox>
+    </ScrollPane>
+</VBox>

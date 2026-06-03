@@ -1,0 +1,18 @@
+=== Job Application ===
+
+Full Name     : areej
+Address       : areej#gkkk
+Phone         : 068888888
+Marital Status: Single
+Birthdate     : 2007-05-11
+Image         : C:\Users\SAMSUNG\Pictures\4.png
+
+Selected Skills:
+  - Machine Learning
+  - Spring Boot
+  - React
+  - HTML/CSS
+  - SQL
+
+Cover Letter:
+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
