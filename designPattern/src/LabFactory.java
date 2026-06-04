@@ -1,0 +1,3 @@
+interface LabFactory {
+    LabSession createLab();
+}
